@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "PoE Trade Mate",
+  "version": "0.6.18",
+  "description": "A compact companion for organizing Path of Exile Trade searches and listings.",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https://www.pathofexile.com https://pathofexile.com https://web.poecdn.com https://art.pobredux.com https://raw.githubusercontent.com"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.pathofexile.com/trade/*",
+    "https://www.pathofexile.com/trade2/*",
+    "https://pathofexile.com/trade/*",
+    "https://pathofexile.com/trade2/*",
+    "https://www.pathofexile2.com/trade/*",
+    "https://pathofexile2.com/trade/*",
+    "https://www.pathofexile.com/api/trade2/fetch/*",
+    "https://web.poecdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pathofexile.com/trade/*",
+        "https://www.pathofexile.com/trade2/*",
+        "https://pathofexile.com/trade/*",
+        "https://pathofexile.com/trade2/*",
+        "https://www.pathofexile2.com/trade/*",
+        "https://pathofexile2.com/trade/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html", "panel.css", "panel.js"],
+      "matches": [
+        "https://www.pathofexile.com/*",
+        "https://pathofexile.com/*",
+        "https://www.pathofexile2.com/*",
+        "https://pathofexile2.com/*"
+      ]
+    }
+  ]
+}

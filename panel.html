@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PoE Trade Mate</title>
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PT</div>
+          <div class="brand-labels">
+            <div class="brand-title-line">
+              <div class="brand-title">PoE Trade Mate</div>
+              <span id="app-version" class="brand-version" aria-label="Extension version"></span>
+            </div>
+            <div class="brand-subtitle">Searches and listings</div>
+          </div>
+        </div>
+        <button id="panel-collapse" class="icon-button" type="button" title="Collapse sidebar" aria-label="Collapse sidebar">›</button>
+        <button id="menu-toggle" class="icon-button" type="button" title="More options" aria-expanded="false">•••</button>
+      </header>
+
+      <section id="quick-menu" class="quick-menu hidden">
+        <div class="menu-heading">DISPLAY MODE</div>
+        <div class="layout-mode-control" role="group" aria-label="Display mode">
+          <button type="button" class="mode-button" data-layout-mode="normal" aria-pressed="false">Normal</button>
+          <button type="button" class="mode-button" data-layout-mode="compact" aria-pressed="false">Compact</button>
+        </div>
+        <div class="menu-heading">SIDEBAR POSITION</div>
+        <div class="layout-mode-control" role="group" aria-label="Sidebar position">
+          <button type="button" class="mode-button" data-sidebar-side="left" aria-pressed="false">Left</button>
+          <button type="button" class="mode-button" data-sidebar-side="right" aria-pressed="false">Right</button>
+        </div>
+        <label class="setting-select-row" for="bookmark-name-size"><span>Saved name size</span><select id="bookmark-name-size" aria-label="Saved name size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
+        <label class="fuzzy-search-option" for="fuzzy-search" title="Adds a tilde (~) to every item-name search.">
+          <input id="fuzzy-search" type="checkbox" checked>
+          <span>Fuzzy Search</span>
+          <code aria-hidden="true">~</code>
+        </label>
+        <div class="menu-divider"></div>
+        <div class="menu-heading">LIVE SEARCH RESULTS</div>
+        <label class="live-display-option"><input type="radio" name="live-display-mode" value="sidebar"><span>Sidebar</span></label>
+        <label class="live-display-option"><input type="radio" name="live-display-mode" value="trade-page"><span>Main Trade page</span></label>
+        <p class="notice">Choose where new Live Search offers appear.</p>
+        <div class="menu-divider"></div>
+        <div class="menu-heading">LEAGUE</div>
+        <select id="league-select" class="league-select" aria-label="League"></select>
+        <p id="league-selection-note" class="notice">Choose the league used when opening saved searches and Live Searches.</p>
+        <div class="menu-divider"></div>
+        <button id="export-data" class="menu-action" type="button">Export backup</button>
+        <button id="import-data" class="menu-action" type="button">Import backup</button>
+        <div class="menu-divider"></div>
+        <button id="import-folder-code" class="menu-action" type="button">Import folder code</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </section>
+
+      <nav class="main-tabs" aria-label="Sections">
+        <button class="tab active" data-tab="bookmarks" type="button">Bookmark</button>
+        <button class="tab" data-tab="bulk" type="button">Bulk</button>
+        <button class="tab" data-tab="pins" type="button">Pin <span id="pin-count" class="tab-count">0</span></button>
+        <button class="tab" data-tab="live" type="button">Live <span id="live-count" class="tab-count">0</span></button>
+        <button class="tab" data-tab="watchers" type="button">Watch <span id="watcher-count" class="tab-count">0</span></button>
+        <button class="tab" data-tab="history" type="button">History <span id="history-count" class="tab-count">0</span></button>
+      </nav>
+
+      <div id="status-message" class="status-message hidden" role="status"></div>
+      <main id="panel-content" class="panel-content"></main>
+    </div>
+    <dialog id="folder-code-dialog" class="folder-code-dialog">
+      <form method="dialog" class="folder-code-form">
+        <div class="dialog-heading"><strong id="folder-code-title">Export folder</strong><button class="small-icon" value="cancel" aria-label="Close">×</button></div>
+        <p id="folder-code-description" class="notice"></p>
+        <textarea id="folder-code-value" spellcheck="false" aria-label="Folder share code"></textarea>
+        <label id="folder-code-destination-wrap" class="folder-code-destination hidden">Import into
+          <select id="folder-code-destination"><option value="">Root</option></select>
+        </label>
+        <div class="dialog-actions"><button id="folder-code-copy" class="button" type="button">Copy code</button><button id="folder-code-import" class="button hidden" type="button">Import folder</button><button class="button button-secondary" value="cancel">Close</button></div>
+      </form>
+    </dialog>
+    <script src="panel.js"></script>
+  </body>
+</html>
